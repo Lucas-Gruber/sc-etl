@@ -1336,6 +1336,14 @@
       "variants": {
         "BASE": "DRAK_Pitbull"
       }
+    },
+    "AEGS_TIBURON": {
+      "manufacturer": "AEGS",
+      "name": "Tiburon",
+      "combine_variant_code": true,
+      "variants": {
+        "BASE": "AEGS_Tiburon"
+      }
     }
   }
 }
