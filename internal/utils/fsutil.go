@@ -3,9 +3,11 @@ package utils
 import (
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
 	"os"
 	"path/filepath"
+	"strings"
 )
 
 // EnsureDir creates a directory path if it does not exist.
@@ -27,14 +29,11 @@ func PathExists(path string) (bool, error) {
 
 // ReadJSON loads JSON from disk into the provided destination.
 func ReadJSON(path string, dst any) error {
-	file, err := os.Open(path)
+	bytes, err := ReadJSONBytes(path)
 	if err != nil {
 		return err
 	}
-	defer file.Close()
-
-	decoder := json.NewDecoder(file)
-	return decoder.Decode(dst)
+	return json.Unmarshal(bytes, dst)
 }
 
 // ReadJSONBytes returns the raw JSON bytes for custom unmarshalling paths.
@@ -44,7 +43,14 @@ func ReadJSONBytes(path string) ([]byte, error) {
 		return nil, err
 	}
 	defer file.Close()
-	return io.ReadAll(file)
+	bytes, err := io.ReadAll(file)
+	if err != nil {
+		return nil, err
+	}
+	if isGitLFSPointer(bytes) {
+		return nil, fmt.Errorf("%s is a Git LFS pointer, not actual JSON content; fetch the real file with `git lfs pull` or regenerate the raw export", path)
+	}
+	return bytes, nil
 }
 
 // ReadJSONOrDefault loads JSON when the file exists; otherwise returns fallback.
@@ -175,4 +181,9 @@ func copyFile(src, dest string) error {
 		return err
 	}
 	return out.Chmod(0o664)
+}
+
+func isGitLFSPointer(bytes []byte) bool {
+	content := strings.TrimSpace(string(bytes))
+	return strings.HasPrefix(content, "version https://git-lfs.github.com/spec/v1")
 }

@@ -111,7 +111,7 @@ func Parse(args []string) (*Config, error) {
 	cfg.UnforgeEnable = envBool("UNFORGE_ENABLED", cfg.Unp4kEnable)
 	fs.BoolVar(&cfg.UnforgeEnable, "unforge-enabled", cfg.UnforgeEnable, "Enable unforge conversion step")
 
-	cfg.Unforge.Bin = envString("UNFORGE_BIN", "bins/unp4k/unforge.exe")
+	cfg.Unforge.Bin = envString("UNFORGE_BIN", "bins/unp4k/unforge.cli.exe")
 	fs.StringVar(&cfg.Unforge.Bin, "unforge-bin", cfg.Unforge.Bin, "unforge executable path")
 
 	var unforgeArgs stringSlice

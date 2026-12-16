@@ -7,7 +7,7 @@ Robuste, versionierte ETL-Pipeline zur Übernahme der Star-Citizen-Spieldaten au
 - Go \>= 1.22
 - Zugriff auf eine Directus-Instanz (Static Token mit Schreibrechten)
 - Lokale Rohdaten unter `data/raw/<CHANNEL>/<VERSION>/`
-- Optional: Wine, falls Windows-Tools (`unp4k.exe`, `unforge.exe`) unter Linux/macOS ausgeführt werden
+- Optional: Wine, falls Windows-Tools (`unp4k.exe`, `unforge.cli.exe`) unter Linux/macOS ausgeführt werden
 
 ## Installation & Build
 
@@ -39,7 +39,7 @@ Standardwerte (gelten ohne Overrides):
 - `DATA_ROOT=./data`
 - `P4K_PATH=./data/p4k/Data.p4k`
 - `UNP4K_ENABLED=1`, `UNP4K_BIN=./bins/unp4k/unp4k.exe`
-- `UNFORGE_ENABLED=1`, `UNFORGE_BIN=./bins/unp4k/unforge.exe`
+- `UNFORGE_ENABLED=1`, `UNFORGE_BIN=./bins/unp4k/unforge.cli.exe`
 - `SC_DATA_DUMPER_ENABLED=1`, `SC_DATA_DUMPER_BIN=php`, `SC_DATA_DUMPER_ARGS="-d memory_limit=2G cli.php load:data --scUnpackedFormat {{input}} {{output}}"`
 - `WINE_BIN=wine` (auf macOS/Linux; auf Windows leer)
 

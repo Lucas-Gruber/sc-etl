@@ -210,6 +210,9 @@ func normalizeManufacturers(rows []map[string]any) []model.NormalizedManufacture
 			continue
 		}
 		seen[external] = struct{}{}
+		if name == "" {
+			name = manufacturerFallbackName(code, external)
+		}
 		manufacturer := model.NormalizedManufacturer{
 			ExternalID: external,
 			Code:       code,
@@ -230,6 +233,16 @@ func normalizeManufacturers(rows []map[string]any) []model.NormalizedManufacture
 		return result[i].ExternalID < result[j].ExternalID
 	})
 	return result
+}
+
+func manufacturerFallbackName(code, external string) string {
+	fallback := firstNonEmpty(code, external)
+	if fallback == "" {
+		return ""
+	}
+
+	replacer := strings.NewReplacer("_", " ", "-", " ")
+	return strings.Join(strings.Fields(replacer.Replace(strings.TrimSpace(fallback))), " ")
 }
 
 func normalizeShips(rows []map[string]any, manufacturers map[string]model.NormalizedManufacturer) []model.NormalizedShip {
